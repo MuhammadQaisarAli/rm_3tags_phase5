@@ -1,0 +1,9 @@
+phase5_ws/build/
+phase5_ws/install/
+phase5_ws/log/
+__pycache__/
+*.pyc
+report/*.aux
+report/*.log
+report/*.out
+report/*.toc

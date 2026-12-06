@@ -1,0 +1,36 @@
+{
+  "trial_id": 1,
+  "simulated": false,
+  "started": "2026-12-07 00:22:24",
+  "D_m": 1.4600000381469727,
+  "D_source": "tof",
+  "tof_offset_m": 0.0,
+  "tof_samples": 30,
+  "s_m": 0.5,
+  "T_s": 3.1622776601683795,
+  "odom_travel_m": 0.5080246709820467,
+  "odom_lateral_m": 0.003006688141987096,
+  "odom_yaw_deg": 0.10000000000000014,
+  "tag_ids": {
+    "1": "2",
+    "2": "3",
+    "3": "1"
+  },
+  "frames_per_stop": 200,
+  "init": {
+    "2": 0.5,
+    "3": -0.4
+  },
+  "P0": 0.09,
+  "R": 2.8485272716152395e-08,
+  "R_source": "calibration/calibration.json",
+  "gate": 3.84,
+  "hfov_deg": 96.0,
+  "gains": {
+    "kx": 1.5,
+    "ky": 1.5,
+    "kyaw": 2.0,
+    "v_max": 0.5,
+    "w_max": 0.8
+  }
+}

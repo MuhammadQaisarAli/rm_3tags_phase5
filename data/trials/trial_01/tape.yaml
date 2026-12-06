@@ -1,0 +1,8 @@
+# Fill these in with tape measurements (metres), then run
+#   ros2 run phase5_mapping report --data <data_dir>
+taped_travel_m: null
+D_tape_m: null
+d12_m: null
+d13_m: null
+d23_m: null
+notes: ''

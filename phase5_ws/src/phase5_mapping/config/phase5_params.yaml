@@ -1,0 +1,56 @@
+# Phase 5 parameters. Edit, then pass with --params-file.
+# Units: metres, seconds, radians unless the name says _deg.
+
+ep_bridge:
+  ros__parameters:
+    backend: "sdk"            # "sdk" = real EP via DJI robomaster SDK, "sim" = simulator
+    conn_type: "ap"           # "ap" (robot Wi-Fi), "sta" (router), "rndis" (USB)
+    robot_sn: ""              # needed only with several robots on one network
+    hfov_deg: 96.0            # camera horizontal FOV — CHECK with `fov_cal`
+    detector: "apriltag"      # "apriltag" (camera video, detected on the PC) or "dji" (EP vision markers)
+    apriltag_family: "tag25h9"
+    apriltag_min_margin: 30.0 # reject weak detections (false positives have margin < 10)
+    apriltag_decimate: 1.0    # 1.0 = full res (tags are ~30 px at 2.4 m); 2.0 = faster
+    tag_ids: ["2", "3", "1"]  # AprilTag IDs of Tag 1 (centre), Tag 2 (left), Tag 3 (right). Left ID unconfirmed!
+    tof_index: 0              # which ToF port on the sensor adapter
+    rate_hz: 10.0             # bearing frames per second
+    odom_hz: 50
+    cmd_timeout_s: 0.5
+    sim:
+      D: 2.4
+      y2: 0.60
+      y3: -0.45
+      sigma_bearing_rad: 0.002
+      drive_scale: 0.985
+      seed: 1
+
+phase5_mission:
+  ros__parameters:
+    mode: "trial"             # "calibrate" or "trial"
+    trial_id: 1
+    data_dir: "~/phase5_data"
+    frames_per_stop: 200
+    frame_timeout_s: 60.0
+    interactive: true         # Enter prompts between steps (use `ros2 run`)
+    overwrite: false
+    D_source: "tof"           # "tof" (distance sensor) or "param" (uses D_m)
+    D_m: 2.4
+    tof_samples: 30
+    tof_offset_m: 0.0         # add to the ToF reading to get camera->board distance
+    init_y2: 0.50             # eye guess for Tag 2 (left, +)
+    init_y3: -0.40            # eye guess for Tag 3 (right, -)
+    P0: 0.09                  # (0.300 m)^2, slide A4
+    R: 0.0                    # 0 -> use calibration.json; else fixed value (rad^2)
+    gate: 3.84                # reject reading if e^2/S > gate (slide A5)
+    hfov_deg: 96.0            # recorded in meta.json (bearings come from the bridge)
+    tag_ids: ["2", "3", "1"]  # keep equal to ep_bridge.tag_ids
+    drive:
+      T_s: 0.0                # 0 -> shortest T meeting the peak limits below
+      v_peak_max: 0.30        # m/s, cubic peak speed 1.5 s/T
+      a_peak_max: 0.30        # m/s^2, cubic peak accel 6 s/T^2
+      kx: 1.5
+      ky: 1.5
+      kyaw: 2.0
+      v_cmd_max: 0.5
+      w_cmd_max: 0.8
+      rate_hz: 50.0
