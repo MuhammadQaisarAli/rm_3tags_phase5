@@ -1,6 +1,6 @@
 # Mapping Three Tags from Bearings with the RoboMaster EP
 
-SCE 672 Advanced Robotics, Term Project Phase 5, KFUPM.
+SCE 672 Advanced Robotics, Term Project Phase 5.
 Muhammad Qaisar Ali (202527870).
 
 A RoboMaster EP measures the bearing of three AprilTags at a first stop, drives 0.5 m straight ahead on a
@@ -19,7 +19,7 @@ camera cancels. No range sensor is used in the estimate.
 
 Statistical uncertainty (bootstrap over about 200 frames per stop) is below 0.2 mm. The accuracy is limited
 by the travel distance (about 29 mm in D per 10 mm of travel error) and the camera field of view. Full
-analysis in [report/report.tex](report/report.tex).
+analysis in [report/phase5_report.pdf](report/phase5_report.pdf).
 
 ![map](report/figures/map.png)
 
